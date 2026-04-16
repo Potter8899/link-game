@@ -1,0 +1,32 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+#screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; background: #000; border-radius: var(--border-radius-lg); }
+#number { font-size: 120px; font-weight: 500; color: #fff; transition: opacity 0.3s; }
+#msg { font-size: 48px; font-weight: 500; color: #ff4444; display: none; text-align: center; padding: 1rem; }
+#label { font-size: 16px; color: #888; margin-top: 8px; }
+</style>
+<div id="screen">
+  <div id="number">5</div>
+  <div id="label">กรุณารอ...</div>
+  <div id="msg">Thank you for Discord account </div>
+</div>
+<script>
+let count = 5;
+const numEl = document.getElementById('number');
+const msgEl = document.getElementById('msg');
+const labelEl = document.getElementById('label');
+
+const timer = setInterval(() => {
+  count--;
+  if (count > 0) {
+    numEl.textContent = count;
+  } else {
+    clearInterval(timer);
+    numEl.style.display = 'none';
+    labelEl.style.display = 'none';
+    msgEl.style.display = 'block';
+  }
+}, 1000);
+</script>
